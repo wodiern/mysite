@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人网站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">MySite</div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active" data-page="home">首页</a>
+      <a href="#" class="nav-link" data-page="math">速算挑战</a>
+    </div>
+  </nav>
+
+  <!-- 首页 -->
+  <div id="page-home" class="page active">
+    <div class="hero">
+      <h1>欢迎来到我的个人网站</h1>
+      <p>不断挑战自己，提升思维能力</p>
+      <button class="btn btn-primary" onclick="navigateTo('math')">开始速算挑战</button>
+    </div>
+    <div class="features">
+      <div class="feature-card">
+        <div class="feature-icon">&#9889;</div>
+        <h3>速算挑战</h3>
+        <p>限时答题，锻炼你的计算速度和准确率</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#128200;</div>
+        <h3>数据统计</h3>
+        <p>实时追踪正确率，见证你的进步</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">&#127942;</div>
+        <h3>不断突破</h3>
+        <p>挑战自我，刷新你的最佳记录</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 速算页面 -->
+  <div id="page-math" class="page">
+    <div class="math-container">
+      <div class="math-header">
+        <h2>速算挑战</h2>
+        <p class="math-subtitle">输入答案后按回车或点击提交，系统会自动出下一题</p>
+      </div>
+
+      <!-- 设置面板 -->
+      <div id="math-settings" class="settings-panel">
+        <div class="setting-group">
+          <label>难度</label>
+          <div class="btn-group">
+            <button class="btn btn-option active" data-difficulty="easy">简单</button>
+            <button class="btn btn-option" data-difficulty="medium">中等</button>
+            <button class="btn btn-option" data-difficulty="hard">困难</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <label>时间限制</label>
+          <div class="btn-group">
+            <button class="btn btn-option" data-time="30">30秒</button>
+            <button class="btn btn-option active" data-time="60">60秒</button>
+            <button class="btn btn-option" data-time="120">120秒</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-start" id="btn-start">开始挑战</button>
+      </div>
+
+      <!-- 游戏面板 -->
+      <div id="math-game" class="game-panel hidden">
+        <div class="game-stats">
+          <div class="stat-item">
+            <span class="stat-label">剩余时间</span>
+            <span class="stat-value" id="timer">60</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">已答题数</span>
+            <span class="stat-value" id="total-count">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">正确</span>
+            <span class="stat-value correct" id="correct-count">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">错误</span>
+            <span class="stat-value wrong" id="wrong-count">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">正确率</span>
+            <span class="stat-value" id="accuracy">0%</span>
+          </div>
+        </div>
+
+        <div class="timer-bar">
+          <div class="timer-bar-fill" id="timer-bar-fill"></div>
+        </div>
+
+        <div class="question-area">
+          <div class="question" id="question">准备开始...</div>
+          <div class="answer-row">
+            <input type="number" id="answer-input" class="answer-input" placeholder="输入答案" autofocus disabled>
+            <button class="btn btn-primary" id="btn-submit" disabled>提交</button>
+          </div>
+          <div class="feedback" id="feedback"></div>
+        </div>
+
+        <button class="btn btn-secondary" id="btn-stop">结束挑战</button>
+      </div>
+
+      <!-- 结果面板 -->
+      <div id="math-result" class="result-panel hidden">
+        <h2>挑战结束!</h2>
+        <div class="result-stats">
+          <div class="result-card">
+            <div class="result-number" id="result-total">0</div>
+            <div class="result-label">总题数</div>
+          </div>
+          <div class="result-card correct">
+            <div class="result-number" id="result-correct">0</div>
+            <div class="result-label">正确</div>
+          </div>
+          <div class="result-card wrong">
+            <div class="result-number" id="result-wrong">0</div>
+            <div class="result-label">错误</div>
+          </div>
+          <div class="result-card highlight">
+            <div class="result-number" id="result-accuracy">0%</div>
+            <div class="result-label">正确率</div>
+          </div>
+        </div>
+        <div class="result-message" id="result-message"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-retry">再来一次</button>
+          <button class="btn btn-secondary" onclick="navigateTo('home')">返回首页</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
